@@ -5,9 +5,7 @@ export const blogs = [
         title: "Top Qualities of the Best Website Development Company in Moradabad",
         excerpt: "Searching for the best website developer in Moradabad? Discover why ByteNLearn is the top choice for businesses in Moradabad.",
         date: "2026-02-08",
-        author: "ByteNLearn Team",
-        category: "Local Business",
-        image: "https://picsum.photos/seed/moradabad-web/800/600",
+        author: "ByteNLearn Team",        image: "https://picsum.photos/seed/moradabad-web/800/600",
         content: `
             <p>If you're a business owner in Moradabad looking to take your brand online, choosing the right partner is crucial. The market is flooded with freelancers, but for professional results, you need an established agency.</p>
             <h3>Why Local Matters</h3>
@@ -22,9 +20,7 @@ export const blogs = [
         title: "Why ByteNLearn is the No.1 Software Development Company in Moradabad",
         excerpt: "From inventory management to custom CRMs, find out why Moradabad's top businesses trust ByteNLearn for their software needs.",
         date: "2026-02-09",
-        author: "Tech Lead",
-        category: "Company News",
-        image: "https://picsum.photos/seed/moradabad-soft/800/600",
+        author: "Tech Lead",        image: "https://picsum.photos/seed/moradabad-soft/800/600",
         content: `
             <p>Being rated the <b>No.1 Software Development Company in Moradabad</b> is a testament to our commitment to quality. We bring metropolitan-grade technology to our home city.</p>
             <h3>Enterprise Solutions Locally</h3>
@@ -39,9 +35,7 @@ export const blogs = [
         title: "Cost of Mobile App Development in Moradabad (2026 Guide)",
         excerpt: "Planning to build an app for your Moradabad-based business? We breakdown the costs and benefits of hiring a local agency.",
         date: "2026-02-10",
-        author: "Sales Team",
-        category: "App Development",
-        image: "https://picsum.photos/seed/app-cost-mbd/800/600",
+        author: "Sales Team",        image: "https://picsum.photos/seed/app-cost-mbd/800/600",
         content: `
             <p>Developing an app doesn't have to break the bank. In Moradabad, ByteNLearn offers competitive pricing without compromising on quality.</p>
             <h3>Affordable Excellence</h3>
@@ -56,9 +50,7 @@ export const blogs = [
         title: "Boost Your Sales with the Best Digital Marketing in Moradabad",
         excerpt: "SEO, Social Media, and Google Ads. Learn how we help Moradabad businesses dominate the local search results.",
         date: "2026-02-11",
-        author: "Marketing Lead",
-        category: "Digital Marketing",
-        image: "https://picsum.photos/seed/marketing-mbd/800/600",
+        author: "Marketing Lead",        image: "https://picsum.photos/seed/marketing-mbd/800/600",
         content: `
             <p>Your customers are searching for you online. Are they finding you? As a leading <b>Digital Marketing Agency in Moradabad</b>, we ensure you rank #1.</p>
             <h3>Local SEO is Key</h3>
@@ -73,9 +65,7 @@ export const blogs = [
         title: "Revolutionizing Education with Generative AI",
         excerpt: "Generative AI is not just a tool; it's a co-pilot for educators and learners alike. Explore how it's personalizing the learning journey.",
         date: "2026-02-08",
-        author: "ByteNLearn Team",
-        category: "EdTech",
-        image: "https://picsum.photos/seed/ai-edu/800/600",
+        author: "ByteNLearn Team",        image: "https://picsum.photos/seed/ai-edu/800/600",
         content: `
             <p>Generative AI is transforming how we teach and learn. By analyzing individual learning styles and pacing, AI can create custom tailored educational experiences that were previously impossible at scale.</p>
             <h3>Personalized Learning Paths</h3>
@@ -90,9 +80,7 @@ export const blogs = [
         title: "Soft Skills: The Unexpected Currency of the Tech World",
         excerpt: "In a world of automation and AI, human skills like empathy, communication, and leadership are becoming more valuable than ever.",
         date: "2026-02-08",
-        author: "Career Coach",
-        category: "Career Development",
-        image: "https://picsum.photos/seed/soft-skills/800/600",
+        author: "Career Coach",        image: "https://picsum.photos/seed/soft-skills/800/600",
         content: `
             <p>While technical skills might get you the interview, it's often your soft skills that land you the job—and the promotion. As AI handles more routine coding tasks, the human element becomes a premium asset.</p>
             <h3>Communication is Key</h3>
@@ -107,9 +95,7 @@ export const blogs = [
         title: "Cloud-Native: Building Scalable Applications for Tomorrow",
         excerpt: "Why moving to a cloud-native architecture is essential for modern businesses and how to get started with Kubernetes and microservices.",
         date: "2026-02-08",
-        author: "DevOps Engineer",
-        category: "Development",
-        image: "https://picsum.photos/seed/cloud-native/800/600",
+        author: "DevOps Engineer",        image: "https://picsum.photos/seed/cloud-native/800/600",
         content: `
             <p>Cloud-native is more than just running on the cloud; it's about how applications are built and deployed. It enables organizations to build and run scalable applications in modern, dynamic environments.</p>
             <h3>Microservices vs Monoliths</h3>
@@ -124,9 +110,7 @@ export const blogs = [
         title: "The Future of Corporate Training in Moradabad",
         excerpt: "Why Moradabad businesses are adopting modern corporate training to upskill their workforce and stay competitive.",
         date: "2025-02-15",
-        author: "ByteNLearn Team",
-        category: "Corporate Training",
-        image: "https://picsum.photos/seed/training-mbd/800/600",
+        author: "ByteNLearn Team",        image: "https://picsum.photos/seed/training-mbd/800/600",
         content: `
             <p>Corporate training isn't just for MNCs in Bangalore. Moradabad's growing industries need skilled professionals too.</p>
             <h3>Local Upskilling</h3>
@@ -141,9 +125,7 @@ export const blogs = [
         title: "Best MERN Stack Training Course in Moradabad",
         excerpt: "Looking to start a career in web development? Join Moradabad's top-rated MERN Stack course at ByteNLearn.",
         date: "2025-02-10",
-        author: "Education Team",
-        category: "Education",
-        image: "https://picsum.photos/seed/mern-mbd/800/600",
+        author: "Education Team",        image: "https://picsum.photos/seed/mern-mbd/800/600",
         content: `
             <p>The demand for Full Stack Developers is skyrocketing. You don't need to move to Kota or Delhi to learn. ByteNLearn brings world-class <b>MERN Stack Training to Moradabad</b>.</p>
             <h3>Live Projects</h3>
@@ -158,9 +140,7 @@ export const blogs = [
         title: "Master Data Science & AI in Moradabad",
         excerpt: "Unlock the power of data. Join the most comprehensive Data Science course in Moradabad with Python and Machine Learning.",
         date: "2025-01-28",
-        author: "Data Team",
-        category: "Education",
-        image: "https://picsum.photos/seed/data-mbd/800/600",
+        author: "Data Team",        image: "https://picsum.photos/seed/data-mbd/800/600",
         content: `
             <p>Data is the new oil, and Moradabad is ready to refine it. Our Data Science course is designed for beginners and professionals alike.</p>
             <h3>Curriculum</h3>
@@ -175,9 +155,7 @@ export const blogs = [
         title: "Cybersecurity in 2025: Protecting the Digital Frontier",
         excerpt: "As cyber threats evolve, so must our defenses. Explore the emerging trends in cybersecurity, from Zero Trust architecture to AI-driven threat detection.",
         date: "2025-01-20",
-        author: "Security Analyst",
-        category: "Cyber Security",
-        image: "https://picsum.photos/seed/security/800/600",
+        author: "Security Analyst",        image: "https://picsum.photos/seed/security/800/600",
         content: `
             <p>In an increasingly interconnected world, cybersecurity is no longer an option—it's a necessity. The threat landscape is evolving at an unprecedented pace.</p>
             <h3>Zero Trust Architecture</h3>
@@ -192,9 +170,7 @@ export const blogs = [
         title: "Django vs. Node.js: Choosing the Right Backend",
         excerpt: "Struggling to choose between Python's Django and JavaScript's Node.js? We break down the pros, cons, and best use cases for each technology.",
         date: "2025-01-10",
-        author: "Tech Lead",
-        category: "Development",
-        image: "https://picsum.photos/seed/backend/800/600",
+        author: "Tech Lead",        image: "https://picsum.photos/seed/backend/800/600",
         content: `
             <p>The backend is the engine of your application. Choosing the right technology stack is a critical decision that can impact scalability, performance, and development speed.</p>
             <h3>Django: The Battery-Included Framework</h3>
@@ -209,9 +185,7 @@ export const blogs = [
         title: "How Startups in Moradabad Can Scale with Technology",
         excerpt: "Moradabad's startup ecosystem is growing. Learn how custom software and mobile apps can help local startups scale globally.",
         date: "2026-02-18",
-        author: "Business Strategist",
-        category: "Local Business",
-        image: "https://picsum.photos/seed/startup-mbd/800/600",
+        author: "Business Strategist",        image: "https://picsum.photos/seed/startup-mbd/800/600",
         content: `
             <p>Moradabad is known for its craftsmanship, but its digital potential is untapped. Technology is the bridge to the global market.</p>
             <h3>Digital Transformation</h3>
@@ -226,9 +200,7 @@ export const blogs = [
         title: "Hiring Tech Interns in Moradabad: A Guide for Local Businesses",
         excerpt: "Need tech talent? ByteNLearn connects Moradabad businesses with skilled interns ready to deploy.",
         date: "2026-02-20",
-        author: "HR Team",
-        category: "Services",
-        image: "https://picsum.photos/seed/hiring-mbd/800/600",
+        author: "HR Team",        image: "https://picsum.photos/seed/hiring-mbd/800/600",
         content: `
             <p>Finding skilled developers locally can be hard. We solve that.</p>
             <h3>The Talent Pool</h3>
@@ -243,9 +215,7 @@ export const blogs = [
         title: "Modern Website Design Trends for Moradabad Businesses",
         excerpt: "Is your website looking outdated? Discover the latest design trends that are capturing customers in 2026.",
         date: "2026-02-22",
-        author: "Design Lead",
-        category: "Design",
-        image: "https://picsum.photos/seed/design-mbd/800/600",
+        author: "Design Lead",        image: "https://picsum.photos/seed/design-mbd/800/600",
         content: `
             <p>A website is the face of your business. In Moradabad, many businesses still have sites from 2010. It's time to upgrade.</p>
             <h3>Mobile-First Design</h3>
@@ -260,9 +230,7 @@ export const blogs = [
         title: "Starting an E-Commerce Business in Moradabad",
         excerpt: "Sell your brassware and handicrafts to the world. A complete guide to setting up an online store in Moradabad.",
         date: "2026-02-25",
-        author: "E-Commerce Expert",
-        category: "E-Commerce",
-        image: "https://picsum.photos/seed/ecom-mbd/800/600",
+        author: "E-Commerce Expert",        image: "https://picsum.photos/seed/ecom-mbd/800/600",
         content: `
             <p>Moradabad is an export hub. Why pay high commissions to third parties? Start your own direct-to-consumer store.</p>
             <h3>Custom E-Commerce Store</h3>
@@ -277,9 +245,7 @@ export const blogs = [
         title: "Ranking #1 in Moradabad: A Local SEO Strategy",
         excerpt: "How to use Local SEO to beat your competitors and capture the Moradabad market.",
         date: "2026-02-27",
-        author: "SEO Specialist",
-        category: "Digital Marketing",
-        image: "https://picsum.photos/seed/seo-mbd/800/600",
+        author: "SEO Specialist",        image: "https://picsum.photos/seed/seo-mbd/800/600",
         content: `
             <p>When someone searches 'Best [Your Service] in Moradabad', do they see you or your competitor?</p>
             <h3>Google My Business</h3>
@@ -294,9 +260,7 @@ export const blogs = [
         title: "Why ByteNLearn is the Choice of Moradabad's Top Brands",
         excerpt: "Local presence, global quality. Discover why we are the preferred technology partner for Moradabad's leading companies.",
         date: "2026-02-28",
-        author: "CEO",
-        category: "Company News",
-        image: "https://picsum.photos/seed/why-us-mbd/800/600",
+        author: "CEO",        image: "https://picsum.photos/seed/why-us-mbd/800/600",
         content: `
             <p>We are proud to be from Moradabad and for Moradabad.</p>
             <h3>We Understand You</h3>
@@ -311,9 +275,7 @@ export const blogs = [
         title: "Launch Your Career with the Best Internship Program in Moradabad",
         excerpt: "Don't just watch videos. Build real things. Join ByteNLearn's intense internship program.",
         date: "2026-03-01",
-        author: "HR Team",
-        category: "Careers",
-        image: "https://picsum.photos/seed/intern-mbd/800/600",
+        author: "HR Team",        image: "https://picsum.photos/seed/intern-mbd/800/600",
         content: `
             <p>Theory is not enough. To survive in the tech world, you need skills.</p>
             <h3>Mentorship</h3>
@@ -328,9 +290,7 @@ export const blogs = [
         title: "Learn Python in Moradabad: The Language of Future",
         excerpt: "From automation to AI, Python does it all. Enrollment open for the best Python course in Moradabad.",
         date: "2026-03-02",
-        author: "Education Team",
-        category: "Education",
-        image: "https://picsum.photos/seed/python-mbd/800/600",
+        author: "Education Team",        image: "https://picsum.photos/seed/python-mbd/800/600",
         content: `
             <p>Python is the easiest language to learn and the most powerful to use.</p>
             <h3>Beginner Friendly</h3>
@@ -345,9 +305,7 @@ export const blogs = [
         title: "Creative Graphic Design Services in Moradabad",
         excerpt: "Elevate your brand with stunning visuals. From logos to social media posts, our Moradabad design team does it all.",
         date: "2026-03-03",
-        author: "Design Team",
-        category: "Design",
-        image: "https://picsum.photos/seed/graphic-mbd/800/600",
+        author: "Design Team",        image: "https://picsum.photos/seed/graphic-mbd/800/600",
         content: `
             <p>Design is intelligence made visible. In Moradabad, we help brands stand out.</p>
             <h3>Logo Design</h3>
@@ -362,9 +320,7 @@ export const blogs = [
         title: "Become a Pro Video Editor: Course in Moradabad",
         excerpt: "The demand for video editors is exploding. Learn Premiere Pro and After Effects in Moradabad.",
         date: "2026-03-04",
-        author: "Education Team",
-        category: "Education",
-        image: "https://picsum.photos/seed/video-mbd/800/600",
+        author: "Education Team",        image: "https://picsum.photos/seed/video-mbd/800/600",
         content: `
             <p>Video is the king of content. Learn how to edit like a pro.</p>
             <h3>Tools We Teach</h3>
@@ -379,9 +335,7 @@ export const blogs = [
         title: "Freelancer vs Agency: What's Best for Moradabad Businesses?",
         excerpt: "Trying to decide between a freelancer and an agency? We weigh the pros and cons for local businesses.",
         date: "2026-03-05",
-        author: "Business Analyst",
-        category: "Business",
-        image: "https://picsum.photos/seed/freelance-agency/800/600",
+        author: "Business Analyst",        image: "https://picsum.photos/seed/freelance-agency/800/600",
         content: `
             <p>It's a common dilemma. Here is the breakdown.</p>
             <h3>Reliability</h3>
@@ -396,9 +350,7 @@ export const blogs = [
         title: "Digital Transformation for Moradabad's Brass Industry",
         excerpt: "How Moradabad's brass exporters can use technology to streamline operations and increase sales.",
         date: "2026-03-06",
-        author: "Industry Expert",
-        category: "Local Business",
-        image: "https://picsum.photos/seed/brass-mbd/800/600",
+        author: "Industry Expert",        image: "https://picsum.photos/seed/brass-mbd/800/600",
         content: `
             <p>The Brass City needs a digital polish.</p>
             <h3>Inventory Management</h3>
@@ -413,9 +365,7 @@ export const blogs = [
         title: "Best Restaurant Management Software in Moradabad",
         excerpt: "Run your restaurant efficiently. Manage tables, orders, and billing with our custom software.",
         date: "2026-03-07",
-        author: "Tech Lead",
-        category: "Product",
-        image: "https://picsum.photos/seed/restaurant-mbd/800/600",
+        author: "Tech Lead",        image: "https://picsum.photos/seed/restaurant-mbd/800/600",
         content: `
             <p>The food scene in Moradabad is booming. Your tech should keep up.</p>
             <h3>QR Code Menus</h3>
@@ -430,9 +380,7 @@ export const blogs = [
         title: "Smart School Management Systems for Moradabad Schools",
         excerpt: "Automate attendance, fees, and exams. The smart choice for modern schools in Moradabad.",
         date: "2026-03-08",
-        author: "Product Team",
-        category: "Product",
-        image: "https://picsum.photos/seed/school-mbd/800/600",
+        author: "Product Team",        image: "https://picsum.photos/seed/school-mbd/800/600",
         content: `
             <p>Managing a school is complex. Our software makes it simple.</p>
             <h3>Parent-Teacher App</h3>
@@ -447,9 +395,7 @@ export const blogs = [
         title: "Learn React Native in Moradabad: Build Mobile Apps",
         excerpt: "Create apps for both Android and iOS with one codebase. Join our React Native course.",
         date: "2026-03-09",
-        author: "Education Team",
-        category: "Education",
-        image: "https://picsum.photos/seed/react-native-mbd/800/600",
+        author: "Education Team",        image: "https://picsum.photos/seed/react-native-mbd/800/600",
         content: `
             <p>Mobile is the future. React Native is the key.</p>
             <h3>Why React Native?</h3>
@@ -464,9 +410,7 @@ export const blogs = [
         title: "Influencer Marketing in Moradabad: Does it Work?",
         excerpt: "Leverage local influencers to boost your brand visibility in Moradabad.",
         date: "2026-03-10",
-        author: "Marketing Team",
-        category: "Digital Marketing",
-        image: "https://picsum.photos/seed/influencer-mbd/800/600",
+        author: "Marketing Team",        image: "https://picsum.photos/seed/influencer-mbd/800/600",
         content: `
             <p>Word of mouth has gone digital.</p>
             <h3>Finding Local Stars</h3>
@@ -481,9 +425,7 @@ export const blogs = [
         title: "Efficient Hospital Management Software for Moradabad Clinics",
         excerpt: "Streamline patient records, appointments, and billing with our HMS solution.",
         date: "2026-03-11",
-        author: "HealthTech Team",
-        category: "Product",
-        image: "https://picsum.photos/seed/hospital-mbd/800/600",
+        author: "HealthTech Team",        image: "https://picsum.photos/seed/hospital-mbd/800/600",
         content: `
             <p>Healthcare needs precision.</p>
             <h3>Electronic Health Records (EHR)</h3>
@@ -498,9 +440,7 @@ export const blogs = [
         title: "Professional Content Writing Services in Moradabad",
         excerpt: "Content is king. Get SEO-optimized blogs, website copy, and social media captions.",
         date: "2026-03-12",
-        author: "Content Team",
-        category: "Services",
-        image: "https://picsum.photos/seed/content-mbd/800/600",
+        author: "Content Team",        image: "https://picsum.photos/seed/content-mbd/800/600",
         content: `
             <p>Great design needs great words.</p>
             <h3>SEO Copywriting</h3>
@@ -515,9 +455,7 @@ export const blogs = [
         title: "Reliable Cloud Hosting & Domain Services in Moradabad",
         excerpt: "Fast, secure, and affordable hosting solutions for Moradabad businesses.",
         date: "2026-03-13",
-        author: "Tech Team",
-        category: "Services",
-        image: "https://picsum.photos/seed/hosting-mbd/800/600",
+        author: "Tech Team",        image: "https://picsum.photos/seed/hosting-mbd/800/600",
         content: `
             <p>Your website needs a good home.</p>
             <h3>99.9% Uptime</h3>
@@ -532,9 +470,7 @@ export const blogs = [
         title: "High-Quality Lead Generation Company in Moradabad",
         excerpt: "Stop chasing clients. Let them come to you with our lead generation strategies.",
         date: "2026-03-14",
-        author: "Sales Team",
-        category: "Digital Marketing",
-        image: "https://picsum.photos/seed/leads-mbd/800/600",
+        author: "Sales Team",        image: "https://picsum.photos/seed/leads-mbd/800/600",
         content: `
             <p>Traffic is vanity, leads are vanity, sales are sanity.</p>
             <h3>Targeted Ads</h3>
@@ -549,9 +485,7 @@ export const blogs = [
         title: "Master UI/UX Design: Course in Moradabad",
         excerpt: "Learn to design beautiful apps and websites. Enroll in Moradabad's best design school.",
         date: "2026-03-15",
-        author: "Design Team",
-        category: "Education",
-        image: "https://picsum.photos/seed/uiux-course-mbd/800/600",
+        author: "Design Team",        image: "https://picsum.photos/seed/uiux-course-mbd/800/600",
         content: `
             <p>Design is one of the highest-paid skills in tech.</p>
             <h3>Figma Mastery</h3>
@@ -566,9 +500,7 @@ export const blogs = [
         title: "Custom CRM for Real Estate Agents in Moradabad",
         excerpt: "Manage properties, leads, and follow-ups effortlessly with our Real Estate CRM.",
         date: "2026-03-16",
-        author: "Product Team",
-        category: "Product",
-        image: "https://picsum.photos/seed/realestate-mbd/800/600",
+        author: "Product Team",        image: "https://picsum.photos/seed/realestate-mbd/800/600",
         content: `
             <p>The property market in Moradabad is hot. Organize your sales.</p>
             <h3>Lead Tracking</h3>
@@ -583,9 +515,7 @@ export const blogs = [
         title: "Smart Gym Management Software in Moradabad",
         excerpt: "Manage memberships, attendance, and diet plans with our fitness software.",
         date: "2026-03-17",
-        author: "Product Team",
-        category: "Product",
-        image: "https://picsum.photos/seed/gym-mbd/800/600",
+        author: "Product Team",        image: "https://picsum.photos/seed/gym-mbd/800/600",
         content: `
             <p>Fit India starts in Moradabad.</p>
             <h3>Membership Expiry Alerts</h3>
@@ -600,9 +530,7 @@ export const blogs = [
         title: "Jewellery Shop Management Software in Moradabad",
         excerpt: "Secure and efficient software for Moradabad's jewellery businesses.",
         date: "2026-03-18",
-        author: "Product Team",
-        category: "Product",
-        image: "https://picsum.photos/seed/jewellery-mbd/800/600",
+        author: "Product Team",        image: "https://picsum.photos/seed/jewellery-mbd/800/600",
         content: `
             <p>Manage gold and silver with precision.</p>
             <h3>Barcode Integration</h3>
@@ -617,9 +545,7 @@ export const blogs = [
         title: "Direct Hotel Booking Engine for Moradabad Hotels",
         excerpt: "Save OTAs commission. Get direct bookings on your own website.",
         date: "2026-03-19",
-        author: "Tech Team",
-        category: "Product",
-        image: "https://picsum.photos/seed/hotel-mbd/800/600",
+        author: "Tech Team",        image: "https://picsum.photos/seed/hotel-mbd/800/600",
         content: `
             <p>Maximize your hotel's revenue.</p>
             <h3>Channel Manager</h3>
@@ -634,9 +560,7 @@ export const blogs = [
         title: "Export Documentation Software for Moradabad Exporters",
         excerpt: "Simplify your paperwork. Generate invoices, packing lists, and BLs in a click.",
         date: "2026-03-20",
-        author: "Tech Team",
-        category: "Product",
-        image: "https://picsum.photos/seed/export-mbd/800/600",
+        author: "Tech Team",        image: "https://picsum.photos/seed/export-mbd/800/600",
         content: `
             <p>Exporting is hard. Documentation shouldn't be.</p>
             <h3>Error-Free Documents</h3>
@@ -651,9 +575,7 @@ export const blogs = [
         title: "POS Software for Mobile Repair Shops in Moradabad",
         excerpt: "Track repairs, spare parts, and billing with our easy POS.",
         date: "2026-03-21",
-        author: "Product Team",
-        category: "Product",
-        image: "https://picsum.photos/seed/mobile-repair-mbd/800/600",
+        author: "Product Team",        image: "https://picsum.photos/seed/mobile-repair-mbd/800/600",
         content: `
             <p>Organize your repair center.</p>
             <h3>Job Sheets</h3>
@@ -668,9 +590,7 @@ export const blogs = [
         title: "White-Label App for Coaching Institutes in Moradabad",
         excerpt: "Get your own branded app for online classes and tests.",
         date: "2026-03-22",
-        author: "EdTech Team",
-        category: "Product",
-        image: "https://picsum.photos/seed/coaching-mbd/800/600",
+        author: "EdTech Team",        image: "https://picsum.photos/seed/coaching-mbd/800/600",
         content: `
             <p>Teach beyond the classroom.</p>
             <h3>Live Classes</h3>

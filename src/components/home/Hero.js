@@ -38,7 +38,7 @@ export default function Hero({ city = "Moradabad" }) {
                 <p
                     className="text-lg md:text-2xl font-body max-w-2xl mx-auto mb-12 text-balance opacity-0 text-brand-black dark:text-brand-white animate-[fadeIn_0.8s_ease-out_0.4s_both]"
                 >
-                    Building the digital future with <span className="text-brand-orange font-bold">precision</span> and <span className="text-brand-pink font-bold">passion</span>. Rated as the <b className="text-brand-black dark:text-brand-white">Best Website & App Development Company in {city}</b>.
+                    <span className="text-brand-orange font-bold">Build Something That Lasts.</span> We design and develop websites and mobile apps that grow with your business — on time, on budget, and built the right way.
                 </p>
 
                 <div
@@ -48,7 +48,7 @@ export default function Hero({ city = "Moradabad" }) {
                         Explore Work
                     </a>
                     <a href="#contact" className="px-10 py-5 border-2 border-brand-black dark:border-brand-white text-brand-black dark:text-brand-white font-display font-bold text-xl uppercase tracking-widest hover:bg-brand-pink hover:border-brand-pink hover:text-white transition-all backdrop-blur-sm">
-                        Contact Us
+                        Start Your Project
                     </a>
                 </div>
             </div>

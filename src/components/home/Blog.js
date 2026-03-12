@@ -38,11 +38,6 @@ export default function Blog() {
                                     className="object-cover transition-transform duration-700 group-hover:scale-110"
                                 />
                                 <div className="absolute inset-0 bg-brand-black/20 group-hover:bg-brand-black/10 transition-colors duration-500" />
-                                <div className="absolute top-4 left-4">
-                                    <span className="px-3 py-1 bg-brand-white dark:bg-brand-black text-xs font-bold uppercase tracking-widest rounded-full shadow-lg text-brand-black dark:text-brand-white">
-                                        {blog.category}
-                                    </span>
-                                </div>
                             </div>
 
                             <div className="p-6 md:p-8 flex flex-col flex-grow">

@@ -1,43 +1,92 @@
+import { motion } from 'framer-motion';
+
 export default function About({ city = "Moradabad" }) {
     return (
-        <section id="about" className="py-20 md:py-32 bg-brand-white dark:bg-brand-black relative overflow-hidden transition-colors duration-500">
-            <div className="w-full md:container md:mx-auto px-0 md:px-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        <section id="about" className="py-24 md:py-40 bg-brand-white dark:bg-brand-black relative overflow-hidden transition-colors duration-500">
+            {/* Background Glows for "Midnight Aurora" feel */}
+            <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-brand-orange/10 blur-[140px] rounded-full -translate-y-1/2 pointer-events-none" />
+            <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-brand-pink/10 blur-[140px] rounded-full translate-y-1/2 pointer-events-none" />
 
-                    <div className="px-6 md:px-0">
-                        <h2 className="text-4xl md:text-6xl font-display font-bold mb-8 text-brand-black dark:text-brand-white">
-                            We Are <span className="text-brand-orange">ByteNLearn</span>.
-                        </h2>
-                        <div className="space-y-6 text-lg md:text-xl font-body opacity-80 text-brand-black dark:text-brand-white">
-                            <p>
-                                Recognized as the <b className="text-brand-orange">Best Website & App Development Company in {city}</b>, we don't just write code; we architect experiences. Born from a desire to break the mold, we bring <span className="text-brand-pink font-bold">energy</span> and <span className="text-brand-pink font-bold">innovation</span> to every pixel.
-                            </p>
-                            <p>
-                                As the <b className="text-brand-orange">No.1 Software Development Company in {city}</b>, our team integrates cutting-edge 3D technologies with robust backend systems to deliver websites that leave a lasting impression.
-                            </p>
+            <div className="container mx-auto px-6 relative z-10">
+                <motion.div
+                    initial={{ opacity: 0, y: 40 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.8, ease: "easeOut" }}
+                    className="max-w-7xl mx-auto"
+                >
+                    <div className="relative p-10 md:p-16 lg:p-24 rounded-[40px] md:rounded-[80px] border border-brand-black/5 dark:border-brand-white/10 bg-brand-white/40 dark:bg-brand-white/5 backdrop-blur-2xl shadow-[0_32px_64px_-16px_rgba(0,0,0,0.1)] dark:shadow-[0_32px_64px_-16px_rgba(0,0,0,0.5)] overflow-hidden">
+                        {/* Inner Gradient Flash */}
+                        <div className="absolute -top-32 -right-32 w-80 h-80 bg-gradient-to-br from-brand-orange/20 to-transparent blur-3xl rounded-full" />
+
+                        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-16 items-start text-left mb-24">
+                            {/* Who We Are */}
+                            <motion.div
+                                initial={{ opacity: 0, y: 20 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ delay: 0.2, duration: 0.6 }}
+                            >
+                                <h2 className="text-3xl md:text-4xl font-display font-bold mb-6 text-brand-black dark:text-brand-white tracking-tight">
+                                    Who We <span className="text-brand-orange drop-shadow-sm">Are</span>
+                                </h2>
+                                <p className="text-lg font-body text-brand-black/70 dark:text-brand-white/80 leading-relaxed">
+                                    Based in Moradabad, ByteNLearn is a youthful, motivated IT staff. We collaborate with students, local companies, and entrepreneurs to create effective digital products and memorable learning opportunities.
+                                </p>
+                            </motion.div>
+
+                            {/* What We Think */}
+                            <motion.div
+                                initial={{ opacity: 0, y: 20 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ delay: 0.4, duration: 0.6 }}
+                            >
+                                <h2 className="text-3xl md:text-4xl font-display font-bold mb-6 text-brand-black dark:text-brand-white tracking-tight">
+                                    What We <span className="text-brand-pink drop-shadow-sm">Think</span>
+                                </h2>
+                                <p className="text-lg font-body text-brand-black/70 dark:text-brand-white/80 leading-relaxed">
+                                    The finest solutions are straightforward and designed with actual people in mind. We concentrate on work that solves real problems rather than merely looks good on a screen, whether it's a student's first project or a company website.
+                                </p>
+                            </motion.div>
+
+                            {/* Our Goal */}
+                            <motion.div
+                                initial={{ opacity: 0, y: 20 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ delay: 0.6, duration: 0.6 }}
+                            >
+                                <h2 className="text-3xl md:text-4xl font-display font-bold mb-6 text-brand-black dark:text-brand-white tracking-tight">
+                                    Our <span className="text-brand-orange drop-shadow-sm">Goal</span>
+                                </h2>
+                                <p className="text-lg font-body text-brand-black/70 dark:text-brand-white/80 leading-relaxed">
+                                    ByteNLearn was designed with learning and development in mind. We invest in your objectives and remain a partner even after launch—we don't just provide projects.
+                                </p>
+                            </motion.div>
                         </div>
 
-                        <div className="mt-12 grid grid-cols-2 gap-8">
-                            <div>
-                                <h4 className="text-5xl font-display font-bold text-brand-orange">10+</h4>
-                                <p className="font-bold uppercase tracking-widest text-sm text-brand-black/60 dark:text-brand-white/60">Years Experience</p>
-                            </div>
-                            <div>
-                                <h4 className="text-5xl font-display font-bold text-brand-pink">50+</h4>
-                                <p className="font-bold uppercase tracking-widest text-sm text-brand-black/60 dark:text-brand-white/60">Global Projects</p>
-                            </div>
+                        {/* Stats Section */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 pt-16 border-t border-brand-black/10 dark:border-brand-white/10">
+                            <motion.div
+                                whileHover={{ scale: 1.05 }}
+                                className="group cursor-default lg:text-left"
+                            >
+                                <h4 className="text-6xl md:text-7xl font-display font-bold text-brand-orange mb-3 transition-transform duration-500 group-hover:scale-110">10+</h4>
+                                <p className="font-bold uppercase tracking-[0.3em] text-[10px] md:text-xs text-brand-black/40 dark:text-brand-white/40 group-hover:text-brand-orange transition-colors duration-500">Years Experience</p>
+                            </motion.div>
+                            <motion.div
+                                whileHover={{ scale: 1.05 }}
+                                className="group cursor-default lg:text-left"
+                            >
+                                <h4 className="text-6xl md:text-7xl font-display font-bold text-brand-pink mb-3 transition-transform duration-500 group-hover:scale-110">50+</h4>
+                                <p className="font-bold uppercase tracking-[0.3em] text-[10px] md:text-xs text-brand-black/40 dark:text-brand-white/40 group-hover:text-brand-pink transition-colors duration-500">Global Projects</p>
+                            </motion.div>
+                            <div className="hidden lg:block"></div>
+                            <div className="hidden lg:block"></div>
                         </div>
                     </div>
-
-                    <div className="relative h-[400px] md:h-[600px] bg-brand-black/5 dark:bg-brand-white/5 rounded-2xl overflow-hidden perspective-container">
-                        {/* Abstract visual representation instead of a generic stock photo */}
-                        <div className="absolute inset-0 bg-gradient-to-br from-brand-orange via-transparent to-brand-pink opacity-20" />
-                        <div className="absolute inset-0 flex items-center justify-center">
-                            <span className="text-9xl font-display font-bold opacity-10 rotate-90 tracking-widest text-brand-black dark:text-brand-white">LEARN</span>
-                        </div>
-                    </div>
-
-                </div>
+                </motion.div>
             </div>
         </section>
     );

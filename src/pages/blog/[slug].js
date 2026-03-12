@@ -35,7 +35,6 @@ export default function BlogPost({ blog, relatedBlogs }) {
                 <meta property="og:image" content={blog.image} />
                 <meta property="article:published_time" content={blog.date} />
                 <meta property="article:author" content={blog.author} />
-                <meta property="article:section" content={blog.category} />
 
                 {/* Twitter */}
                 <meta name="twitter:card" content="summary_large_image" />
@@ -137,31 +136,9 @@ export default function BlogPost({ blog, relatedBlogs }) {
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.6 }}
                         >
-                            {/* Browse by Category Section */}
-                            {/* <section className="py-12 px-6 border-t border-brand-black/10 dark:border-brand-white/10">
-                    <div className="max-w-4xl mx-auto text-center">
-                        <h4 className="font-display font-bold text-lg mb-6 text-brand-black/60 dark:text-brand-white/60 uppercase tracking-widest">
-                            Browse by <span className="text-brand-orange">Topic</span>
-                        </h4>
-                        <div className="flex flex-wrap justify-center gap-4">
-                            {[...new Set(blogs.map(b => b.category))].map((category) => (
-                                <Link
-                                    key={category}
-                                    href={`/blog?category=${category}`}
-                                    className="px-6 py-2 rounded-full border border-brand-black/20 dark:border-brand-white/20 text-brand-black dark:text-brand-white font-bold uppercase tracking-widest text-xs hover:border-brand-orange hover:text-brand-orange transition-all"
-                                >
-                                    {category}
-                                </Link>
-                            ))}
-                        </div>
-                    </div>
-                </section> */}
 
                             {/* Meta Info */}
                             <div className="flex flex-wrap items-center gap-4 text-sm font-bold uppercase tracking-widest mb-6">
-                                <span className="text-brand-orange bg-brand-orange/10 px-3 py-1 rounded-full border border-brand-orange/20">
-                                    {blog.category}
-                                </span>
                                 <span className="text-brand-black/40 dark:text-brand-white/40">
                                     {new Date(blog.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
                                 </span>
@@ -335,58 +312,6 @@ export default function BlogPost({ blog, relatedBlogs }) {
 
 
 
-                {/* Related Blogs Section */}
-                {relatedBlogs.length > 0 && (
-                    <section className="py-20 px-6 bg-brand-black/5 dark:bg-brand-white/5 border-t border-brand-black/10 dark:border-brand-white/10">
-                        <div className="w-full max-w-6xl mx-auto">
-                            <h3 className="text-3xl md:text-4xl font-display font-bold mb-12 text-center text-brand-black dark:text-brand-white">
-                                Related <span className="text-brand-orange">Articles</span>
-                            </h3>
-
-                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                                {relatedBlogs.map((item) => (
-                                    <Link key={item.id} href={`/blog/${item.slug}`} className="group flex flex-col h-full bg-brand-white dark:bg-brand-black border border-brand-black/10 dark:border-brand-white/10 rounded-3xl overflow-hidden hover:border-brand-orange/50 transition-colors shadow-lg">
-                                        <div className="h-48 w-full relative overflow-hidden">
-                                            <Image
-                                                src={item.image}
-                                                alt={item.title}
-                                                fill
-                                                className="object-cover transition-transform duration-700 group-hover:scale-110"
-                                            />
-                                            <div className="absolute inset-0 bg-brand-black/20 group-hover:bg-brand-black/10 transition-colors duration-500" />
-                                            <div className="absolute top-4 left-4">
-                                                <span className="px-3 py-1 bg-brand-white dark:bg-brand-black text-xs font-bold uppercase tracking-widest rounded-full shadow-lg text-brand-black dark:text-brand-white">
-                                                    {item.category}
-                                                </span>
-                                            </div>
-                                        </div>
-
-                                        <div className="p-6 flex flex-col flex-grow">
-                                            <div className="flex items-center gap-4 text-xs font-bold uppercase tracking-widest text-brand-black/40 dark:text-brand-white/40 mb-4">
-                                                <span>{new Date(item.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
-                                            </div>
-
-                                            <h4 className="text-xl font-display font-bold mb-3 text-brand-black dark:text-brand-white group-hover:text-brand-orange transition-colors line-clamp-2">
-                                                {item.title}
-                                            </h4>
-
-                                            <p className="text-sm text-brand-black/60 dark:text-brand-white/60 mb-4 flex-grow line-clamp-3">
-                                                {item.excerpt}
-                                            </p>
-
-                                            <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-brand-pink hover:text-brand-orange transition-colors">
-                                                Read Article
-                                                <svg xmlns="http://www.w3.org/2000/svg" className="h-3 w-3 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                                                </svg>
-                                            </span>
-                                        </div>
-                                    </Link>
-                                ))}
-                            </div>
-                        </div>
-                    </section>
-                )}
 
                 {/* 3. Newsletter / CTA Footer for Blog */}
                 <div className="bg-brand-black/5 dark:bg-brand-white/5 py-20 px-6 mt-12 mb-0 border-t border-brand-black/5 dark:border-brand-white/5">
@@ -422,15 +347,10 @@ export async function getStaticPaths() {
 export async function getStaticProps({ params }) {
     const blog = blogs.find((blog) => blog.slug === params.slug);
 
-    // Filter related blogs by category, excluding the current one
-    const relatedBlogs = blogs
-        .filter((b) => b.category === blog.category && b.slug !== blog.slug)
-        .slice(0, 3);
-
     return {
         props: {
             blog,
-            relatedBlogs,
+            relatedBlogs: [],
         },
     };
 }

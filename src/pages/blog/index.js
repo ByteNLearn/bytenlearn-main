@@ -9,25 +9,11 @@ import { blogs } from '@/data/blogs';
 export default function BlogIndex() {
     const router = useRouter();
     const [currentPage, setCurrentPage] = useState(1);
-    const [selectedCategory, setSelectedCategory] = useState("All");
     const itemsPerPage = 9;
 
-    // Get unique categories from the blogs data
-    const categories = ["All", ...new Set(blogs.map(blog => blog.category))];
 
-    useEffect(() => {
-        if (router.isReady && router.query.category) {
-            const categoryFromUrl = router.query.category;
-            if (categories.includes(categoryFromUrl)) {
-                setSelectedCategory(categoryFromUrl);
-            }
-        }
-    }, [router.isReady, router.query.category]);
 
-    // Filter blogs based on category
-    const filteredBlogs = selectedCategory === "All"
-        ? blogs
-        : blogs.filter(blog => blog.category === selectedCategory);
+    const filteredBlogs = blogs;
 
     const totalPages = Math.ceil(filteredBlogs.length / itemsPerPage);
     const paginatedBlogs = filteredBlogs.slice(
@@ -40,14 +26,6 @@ export default function BlogIndex() {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
-    const handleCategoryChange = (category) => {
-        setSelectedCategory(category);
-        setCurrentPage(1); // Reset to first page
-
-        // Update URL without refreshing
-        const query = category === "All" ? {} : { category };
-        router.push({ pathname: '/blog', query }, undefined, { shallow: true });
-    };
 
     return (
         <>
@@ -119,26 +97,6 @@ export default function BlogIndex() {
                         </motion.p>
                     </div>
 
-                    {/* Category Filter */}
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.2 }}
-                        className="flex flex-nowrap overflow-x-auto gap-4 mb-16 pb-4 justify-start md:justify-center md:flex-wrap scrollbar-hide"
-                    >
-                        {categories.map((category) => (
-                            <button
-                                key={category}
-                                onClick={() => handleCategoryChange(category)}
-                                className={`px-6 py-2 rounded-full font-bold uppercase tracking-widest text-xs transition-all border whitespace-nowrap flex-shrink-0 ${selectedCategory === category
-                                    ? 'bg-brand-orange border-brand-orange text-white'
-                                    : 'bg-transparent border-brand-black/20 dark:border-brand-white/20 text-brand-black dark:text-brand-white hover:border-brand-orange hover:text-brand-orange'
-                                    }`}
-                            >
-                                {category}
-                            </button>
-                        ))}
-                    </motion.div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                         {paginatedBlogs.map((blog, index) => (
@@ -158,11 +116,6 @@ export default function BlogIndex() {
                                         className="object-cover transition-transform duration-700 group-hover:scale-110"
                                     />
                                     <div className="absolute inset-0 bg-brand-black/20 group-hover:bg-brand-black/10 transition-colors duration-500" />
-                                    <div className="absolute top-4 left-4">
-                                        <span className="px-3 py-1 bg-brand-white dark:bg-brand-black text-xs font-bold uppercase tracking-widest rounded-full shadow-lg text-brand-black dark:text-brand-white">
-                                            {blog.category}
-                                        </span>
-                                    </div>
                                 </div>
 
                                 <div className="p-6 md:p-8 flex flex-col flex-grow">
@@ -191,11 +144,6 @@ export default function BlogIndex() {
                         ))}
                     </div>
 
-                    {filteredBlogs.length === 0 && (
-                        <div className="text-center py-20 opacity-50">
-                            <h3 className="text-2xl font-display font-bold">No articles found in this category.</h3>
-                        </div>
-                    )}
 
                     {/* Pagination Controls */}
                     {totalPages > 1 && (
