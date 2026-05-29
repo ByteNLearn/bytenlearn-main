@@ -66,7 +66,7 @@ export default function AboutPage() {
                 <CoreValues />
                 <Journey />
                 <Process />
-                <Team />
+                {/* <Team />     */}
                 <LifeAt />
             </main>
         </>
