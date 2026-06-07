@@ -6,16 +6,16 @@ import { Menu, X, ChevronRight, Sparkles } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 
 const CTAButton = ({ label = "Contact Us", href = "/contact", full = false }) => (
-  <Link 
-    href={href} 
+  <Link
+    href={href}
     className={`group relative inline-flex items-center justify-center gap-2 rounded-full text-black font-semibold text-xs px-5 py-2.5 overflow-hidden transition-all duration-300 active:scale-[0.98] pointer-events-auto ${full ? "w-full" : ""}`}
   >
     {/* White background by default */}
     <span className="absolute inset-0 w-full h-full bg-white group-hover:opacity-0 transition-opacity duration-300" />
-    
+
     {/* Dynamic shifting gradient background overlay */}
     <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-brand-teal via-brand-orange to-brand-teal bg-[size:200%_auto] opacity-0 group-hover:opacity-100 transition-opacity duration-300 ease-out group-hover:animate-shiny" />
-    
+
     <span className="relative z-10 flex items-center justify-center gap-2 text-black group-hover:text-white transition-colors duration-300">
       <Sparkles className="w-3.5 h-3.5 fill-current" />
       <span>{label}</span>
@@ -52,18 +52,17 @@ export default function Header() {
   ];
 
   return (
-    <nav className={`fixed z-50 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-      isScrolled 
-        ? "top-4 left-1/2 -translate-x-1/2 w-[92%] max-w-6xl rounded-full border border-white/10 bg-[#0e1014]/75 backdrop-blur-xl py-3.5 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.8)]" 
+    <nav className={`fixed z-50 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${isScrolled
+        ? "top-4 left-1/2 -translate-x-1/2 w-[92%] max-w-6xl rounded-full border border-white/10 bg-[#0e1014]/75 backdrop-blur-xl py-3.5 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.8)]"
         : "top-0 left-1/2 -translate-x-1/2 w-full max-w-none rounded-none border-b border-white/0 bg-transparent py-5"
-    }`}>
+      }`}>
       <div className="max-w-6xl mx-auto w-full px-6 flex items-center justify-between">
         <Link href="/" className="pointer-events-auto flex items-center gap-2 group">
-          <Image 
-            src="/logo-circle.png" 
-            alt="ByteNLearn Logo" 
-            width={32} 
-            height={32} 
+          <Image
+            src="/logo-circle.png"
+            alt="ByteNLearn Logo"
+            width={32}
+            height={32}
             className="rounded-full transform group-hover:scale-105 transition-transform duration-300"
           />
           <span className="font-heading font-extrabold text-lg tracking-tight text-white uppercase">
@@ -72,7 +71,7 @@ export default function Header() {
         </Link>
 
         {/* Desktop Navigation Links */}
-        <div 
+        <div
           className="hidden md:flex gap-1.5 items-center bg-white/[0.02] border border-white/5 rounded-full p-1 backdrop-blur-md relative"
           onMouseLeave={() => setHoveredIndex(null)}
         >
@@ -83,9 +82,8 @@ export default function Header() {
                 key={link.name}
                 href={link.path}
                 onMouseEnter={() => setHoveredIndex(idx)}
-                className={`text-[10px] font-bold uppercase tracking-widest transition-colors duration-300 relative px-4 py-2 rounded-full ${
-                  isActive ? "text-brand-teal" : "text-white/70 hover:text-white"
-                }`}
+                className={`text-[10px] font-bold uppercase tracking-widest transition-colors duration-300 relative px-4 py-2 rounded-full ${isActive ? "text-brand-teal" : "text-white/70 hover:text-white"
+                  }`}
               >
                 {/* Sliding Hover Underlay Pill */}
                 {hoveredIndex === idx && (
@@ -121,7 +119,7 @@ export default function Header() {
         </div>
 
         {/* Mobile Menu Icon */}
-        <button 
+        <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           className="md:hidden w-10 h-10 rounded-full border border-white/10 bg-white/5 flex items-center justify-center pointer-events-auto hover:bg-white/10 transition-colors cursor-pointer"
         >
@@ -155,7 +153,7 @@ export default function Header() {
                 <span className="font-heading font-extrabold text-sm tracking-tight text-white uppercase">
                   ByteN<span className="text-brand-orange">learn</span>
                 </span>
-                <button 
+                <button
                   onClick={() => setMobileMenuOpen(false)}
                   className="w-8 h-8 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-white pointer-events-auto hover:bg-white/10 transition-colors"
                 >
@@ -177,9 +175,8 @@ export default function Header() {
                       <Link
                         href={link.path}
                         onClick={() => setMobileMenuOpen(false)}
-                        className={`text-xs font-bold uppercase tracking-widest py-3 block border-b border-white/[0.03] transition-colors ${
-                          isActive ? "text-brand-teal" : "text-white/80 hover:text-white"
-                        }`}
+                        className={`text-xs font-bold uppercase tracking-widest py-3 block border-b border-white/[0.03] transition-colors ${isActive ? "text-brand-teal" : "text-white/80 hover:text-white"
+                          }`}
                       >
                         {link.name}
                       </Link>

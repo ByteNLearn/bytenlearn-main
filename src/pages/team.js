@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import Head from "next/head";
-import { 
-  Code2, Laptop, BarChart3, Database, Terminal, 
+import {
+  Code2, Laptop, BarChart3, Database, Terminal,
   Sparkles, Check, ChevronRight, Github, Mail, Linkedin, GitCommit
 } from "lucide-react";
 
@@ -89,7 +89,7 @@ export default function Team() {
       </Head>
 
       <section className="relative z-10 max-w-6xl mx-auto px-6 py-12 md:py-20">
-        
+
         {/* Header Block */}
         <div className="flex flex-col items-center text-center max-w-2xl mx-auto mb-16">
           <div className="flex items-center gap-3">
@@ -108,21 +108,20 @@ export default function Team() {
         {/* Team Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
           {team.map((member) => (
-            <div 
+            <div
               key={member.id}
               onClick={() => setSelectedMember(selectedMember?.id === member.id ? null : member)}
-              className={`liquid-glass rounded-3xl p-6 border transition-all duration-300 flex flex-col justify-between min-h-[320px] cursor-pointer group ${
-                selectedMember?.id === member.id 
-                  ? "border-brand-teal bg-white/[0.04]" 
+              className={`liquid-glass rounded-3xl p-6 border transition-all duration-300 flex flex-col justify-between min-h-[320px] cursor-pointer group ${selectedMember?.id === member.id
+                  ? "border-brand-teal bg-white/[0.04]"
                   : "border-white/10 hover:border-brand-teal/40 hover:-translate-y-1"
-              }`}
+                }`}
             >
               <div>
                 {/* Header Avatar row */}
                 <div className="flex items-center gap-4 pb-4 border-b border-white/5 mb-5">
-                  <div 
+                  <div
                     className="w-10 h-10 rounded-full flex items-center justify-center font-bold text-xs text-white"
-                    style={{ 
+                    style={{
                       backgroundImage: `linear-gradient(135deg, ${member.color}, ${member.color}88)`
                     }}
                   >
@@ -173,7 +172,7 @@ export default function Team() {
                   git log --author="{selectedMember.name}"
                 </h3>
               </div>
-              <button 
+              <button
                 onClick={() => setSelectedMember(null)}
                 className="text-white/40 hover:text-white cursor-pointer px-3 py-1 rounded bg-white/5 border border-white/10 text-[10px] uppercase font-bold"
               >

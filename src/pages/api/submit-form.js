@@ -24,16 +24,14 @@ export default async function handler(req, res) {
     if (formType === 'Internship') {
       emailBody += `Candidate Name: ${data.name || ''}\n`;
       emailBody += `Email Address: ${data.email || ''}\n`;
+      emailBody += `Phone Number: ${data.phone || ''}\n`;
       emailBody += `College/University: ${data.college || ''}\n`;
-      emailBody += `GitHub Profile: ${data.github || ''}\n`;
-      emailBody += `GDrive Resume Link: ${data.resume || ''}\n`;
       emailBody += `Selected Domain: ${data.service || ''}\n`;
-      emailBody += `Candidate Background:\n${data.background || ''}\n`;
     } else {
       emailBody += `Contact Name: ${data.name || ''}\n`;
       emailBody += `Email Address: ${data.email || ''}\n`;
+      emailBody += `Phone Number: ${data.phone || ''}\n`;
       emailBody += `Service Requested: ${data.service || ''}\n`;
-      emailBody += `Estimated Budget: ${data.budget || ''}\n`;
       emailBody += `Project Details:\n${data.message || ''}\n`;
     }
 

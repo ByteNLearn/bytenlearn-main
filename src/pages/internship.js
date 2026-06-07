@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import Head from "next/head";
 import { 
   Code2, Laptop, BarChart3, Database, Terminal, 
@@ -7,13 +7,12 @@ import {
 
 export default function Internship() {
   const [selectedDomain, setSelectedDomain] = useState(0);
+  const formRef = useRef(null);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    college: "",
-    github: "",
-    resume: "",
-    background: ""
+    phone: "",
+    college: ""
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [applied, setApplied] = useState(false);
@@ -151,11 +150,9 @@ export default function Internship() {
           formType: "Internship",
           name: formData.name,
           email: formData.email,
+          phone: formData.phone,
           college: formData.college,
-          github: formData.github,
-          resume: formData.resume,
-          service: currentDomain.title,
-          background: formData.background
+          service: currentDomain.title
         })
       });
 
@@ -211,6 +208,11 @@ export default function Internship() {
                   onClick={() => {
                     setSelectedDomain(idx);
                     setApplied(false); // Reset form state when switching domains
+                    
+                    // Smooth scroll to details form on mobile view
+                    if (window.innerWidth < 1024 && formRef.current) {
+                      formRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+                    }
                   }}
                   className={`liquid-glass rounded-2xl p-4 cursor-pointer transition-all border-l-2 ${
                     isActive 
@@ -243,7 +245,7 @@ export default function Internship() {
           </div>
 
           {/* Right Column: Dynamic Application & Details Panel */}
-          <div className="lg:col-span-7 flex flex-col gap-6">
+          <div ref={formRef} className="lg:col-span-7 flex flex-col gap-6">
             <div className="liquid-glass rounded-3xl p-6 md:p-8 border border-white/10 flex flex-col gap-6">
               
               {!applied ? (
@@ -340,6 +342,16 @@ export default function Internship() {
                       <div className="flex flex-col sm:flex-row gap-4">
                         <div className="flex-1">
                           <input 
+                            type="tel" 
+                            required
+                            placeholder="Phone Number"
+                            value={formData.phone}
+                            onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                            className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-teal"
+                          />
+                        </div>
+                        <div className="flex-1">
+                          <input 
                             type="text" 
                             required
                             placeholder="College / University"
@@ -348,39 +360,11 @@ export default function Internship() {
                             className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-teal"
                           />
                         </div>
-                        <div className="flex-1">
-                          <input 
-                            type="url" 
-                            required
-                            placeholder="GitHub Profile Link (https://...)"
-                            value={formData.github}
-                            onChange={(e) => setFormData({ ...formData, github: e.target.value })}
-                            className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-teal"
-                          />
-                        </div>
                       </div>
 
-                      <div>
-                        <input 
-                          type="url" 
-                          required
-                          placeholder="Resume Share Link (GDrive / Dropbox)"
-                          value={formData.resume}
-                          onChange={(e) => setFormData({ ...formData, resume: e.target.value })}
-                          className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-teal"
-                        />
-                      </div>
 
-                      <div>
-                        <textarea 
-                          rows="3"
-                          required
-                          placeholder="Tell us about your background or previous coding projects..."
-                          value={formData.background}
-                          onChange={(e) => setFormData({ ...formData, background: e.target.value })}
-                          className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-teal resize-none leading-relaxed"
-                        />
-                      </div>
+
+
 
                       <button 
                         type="submit"
@@ -390,7 +374,7 @@ export default function Internship() {
                         {isSubmitting ? (
                           <>
                             <RefreshCw className="w-3.5 h-3.5 animate-spin text-black" />
-                            <span>Verifying GitHub profile logs...</span>
+                            <span>Queueing application profile...</span>
                           </>
                         ) : (
                           <>
@@ -424,12 +408,9 @@ export default function Internship() {
                     </div>
                     <div className="flex justify-between border-b border-white/[0.02] pb-1.5">
                       <span className="text-white/40">REVIEWER:</span>
-                      <span className="text-brand-orange">Aman Sharma (Lead Architect)</span>
+                      <span className="text-brand-orange">Keshav Saini (CEO)</span>
                     </div>
-                    <div className="flex justify-between border-b border-white/[0.02] pb-1.5">
-                      <span className="text-white/40">GITHUB_LOG:</span>
-                      <span className="text-brand-teal font-semibold">VERIFIED_SUCCESS</span>
-                    </div>
+
                     <div className="flex justify-between">
                       <span className="text-white/40">HR_CALLBACK:</span>
                       <span className="text-white">&lt; 48 Hours via {formData.email}</span>
@@ -442,10 +423,8 @@ export default function Internship() {
                       setFormData({
                         name: "",
                         email: "",
-                        college: "",
-                        github: "",
-                        resume: "",
-                        background: ""
+                        phone: "",
+                        college: ""
                       });
                     }}
                     className="mt-4 text-[10px] uppercase font-bold tracking-widest text-brand-teal hover:text-white transition-colors cursor-pointer"

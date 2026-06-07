@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import Head from "next/head";
-import { 
-  Code2, Laptop, BarChart3, Database, Terminal, 
+import {
+  Code2, Laptop, BarChart3, Database, Terminal,
   Sparkles, Check, ChevronRight, X, ArrowUpRight, Award, Zap
 } from "lucide-react";
 
@@ -106,7 +106,7 @@ export default function Portfolio() {
       </Head>
 
       <section className="relative z-10 max-w-6xl mx-auto px-6 py-12 md:py-20">
-        
+
         {/* Header Block */}
         <div className="flex flex-col items-center text-center max-w-2xl mx-auto mb-12">
           <div className="flex items-center gap-3">
@@ -128,11 +128,10 @@ export default function Portfolio() {
             <button
               key={filter}
               onClick={() => setSelectedFilter(filter)}
-              className={`px-5 py-2 rounded-full text-xs font-semibold uppercase tracking-wider transition-all border cursor-pointer ${
-                selectedFilter === filter 
-                  ? "bg-white text-black border-white" 
+              className={`px-5 py-2 rounded-full text-xs font-semibold uppercase tracking-wider transition-all border cursor-pointer ${selectedFilter === filter
+                  ? "bg-white text-black border-white"
                   : "bg-white/5 text-white/70 border-white/10 hover:bg-white/15"
-              }`}
+                }`}
             >
               {filter}
             </button>
@@ -142,7 +141,7 @@ export default function Portfolio() {
         {/* Projects Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredProjects.map((project) => (
-            <div 
+            <div
               key={project.id}
               onClick={() => setSelectedProject(project)}
               className="liquid-glass rounded-3xl p-6 border border-white/10 hover:border-brand-teal/40 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between min-h-[300px] cursor-pointer group"
@@ -184,9 +183,9 @@ export default function Portfolio() {
         {selectedProject && (
           <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
             <div className="w-full max-w-2xl bg-[#0e1014]/95 border border-white/15 rounded-3xl p-6 md:p-8 shadow-2xl relative my-8 max-h-[90vh] overflow-y-auto">
-              
+
               {/* Close Button */}
-              <button 
+              <button
                 onClick={() => setSelectedProject(null)}
                 className="absolute top-5 right-5 text-white/40 hover:text-white cursor-pointer w-8 h-8 rounded-full bg-white/5 flex items-center justify-center transition-colors"
               >
@@ -247,13 +246,13 @@ export default function Portfolio() {
 
               {/* CTA button inside Modal */}
               <div className="mt-8 pt-6 border-t border-white/5 flex justify-end gap-3">
-                <button 
+                <button
                   onClick={() => setSelectedProject(null)}
                   className="px-5 py-2.5 rounded-full text-xs font-semibold bg-white/5 border border-white/10 hover:bg-white/10 text-white transition-colors cursor-pointer"
                 >
                   Close Blueprint
                 </button>
-                <a 
+                <a
                   href="/contact"
                   className="px-5 py-2.5 rounded-full text-xs font-bold bg-white hover:bg-white/90 text-black transition-colors flex items-center gap-1"
                 >

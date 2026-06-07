@@ -2,15 +2,15 @@ import React from "react";
 import Head from "next/head";
 import Link from "next/link";
 import { motion } from "motion/react";
-import { 
+import {
   Users, Zap, ShieldCheck, Award, Sparkles, ArrowRight,
   Check, X, Cpu, Gauge, Code2, Database
 } from "lucide-react";
 
 // Reusable CTA Button matching standard design system
 const CTAButton = ({ label = "Contact Us", href = "/contact" }) => (
-  <Link 
-    href={href} 
+  <Link
+    href={href}
     className="group relative inline-flex items-center justify-center gap-2 rounded-full text-black font-semibold text-xs px-6 py-3 overflow-hidden transition-all duration-300 active:scale-[0.98] pointer-events-auto"
   >
     <span className="absolute inset-0 w-full h-full bg-white group-hover:opacity-0 transition-opacity duration-300" />
@@ -138,7 +138,7 @@ export default function WhyWe() {
           <span className="text-xs uppercase tracking-widest font-semibold text-white/90">Our Philosophy</span>
         </motion.div>
 
-        <motion.h1 
+        <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
@@ -150,7 +150,7 @@ export default function WhyWe() {
           </span>
         </motion.h1>
 
-        <motion.p 
+        <motion.p
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4, duration: 0.6 }}
@@ -285,15 +285,15 @@ export default function WhyWe() {
 
       {/* CALL TO ACTION */}
       <section className="relative z-10 max-w-6xl mx-auto px-6 pb-20 md:pb-28">
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, scale: 0.98 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
           className="liquid-glass relative overflow-hidden rounded-3xl px-8 py-16 text-center border border-white/10"
         >
-          <div 
-            className="absolute inset-0 pointer-events-none opacity-25" 
+          <div
+            className="absolute inset-0 pointer-events-none opacity-25"
             style={{
               backgroundImage: "radial-gradient(500px circle at 50% 0%, rgba(20, 184, 166, 0.15), transparent 70%)"
             }}

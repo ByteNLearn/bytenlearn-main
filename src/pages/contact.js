@@ -8,8 +8,8 @@ export default function Contact() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
+    phone: "",
     service: "Web Development",
-    budget: "$1,000 - $5,000",
     message: ""
   });
 
@@ -31,8 +31,8 @@ export default function Contact() {
           formType: "Contact",
           name: formData.name,
           email: formData.email,
+          phone: formData.phone,
           service: formData.service,
-          budget: formData.budget,
           message: formData.message
         })
       });
@@ -186,6 +186,17 @@ export default function Contact() {
 
                   <div className="flex flex-col sm:flex-row gap-5">
                     <div className="flex-1">
+                      <label className="block text-[9px] uppercase tracking-widest text-white/50 mb-1.5 font-bold">Phone Number</label>
+                      <input 
+                        type="tel" 
+                        required
+                        placeholder="e.g. +91 98765 43210"
+                        value={formData.phone}
+                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                        className="w-full bg-white/5 border border-white/10 rounded-lg px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-brand-teal transition-colors"
+                      />
+                    </div>
+                    <div className="flex-1">
                       <label className="block text-[9px] uppercase tracking-widest text-white/50 mb-1.5 font-bold">Selected Capability</label>
                       <select 
                         value={formData.service}
@@ -199,26 +210,14 @@ export default function Contact() {
                         <option value="SEO & Growth">SEO & Growth Marketing</option>
                       </select>
                     </div>
-                    <div className="flex-1">
-                      <label className="block text-[9px] uppercase tracking-widest text-white/50 mb-1.5 font-bold">Estimated Budget</label>
-                      <select 
-                        value={formData.budget}
-                        onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
-                        className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2.5 text-xs text-white focus:outline-none focus:border-brand-teal transition-colors [&>option]:bg-[#0e1014]"
-                      >
-                        <option value="$1,000 - $3,000">$1,000 - $3,000</option>
-                        <option value="$3,000 - $7,000">$3,000 - $7,000</option>
-                        <option value="$7,000 - $15,000">$7,000 - $15,000</option>
-                        <option value="$15,000+">$15,000+ (Enterprise)</option>
-                      </select>
-                    </div>
                   </div>
+
+
 
                   <div>
                     <label className="block text-[9px] uppercase tracking-widest text-white/50 mb-1.5 font-bold">Project Details</label>
                     <textarea 
                       rows="4"
-                      required
                       placeholder="Outline your requirements, specialized technologies desired, or database parameters..."
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
@@ -266,7 +265,7 @@ export default function Contact() {
                     </div>
                     <div className="flex justify-between border-b border-white/[0.02] pb-1.5">
                       <span className="text-white/40">SCHEDULER:</span>
-                      <span className="text-brand-orange">Aman Sharma (Lead Architect)</span>
+                      <span className="text-brand-orange">Keshav Saini (CEO)</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-white/40">EST_CONTACT:</span>
