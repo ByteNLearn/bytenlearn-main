@@ -1,5 +1,5 @@
 {
-  "name": "mine",
+  "name": "latest-website-d",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -8,16 +8,15 @@
     "start": "next start"
   },
   "dependencies": {
-    "@react-three/drei": "^10.7.7",
-    "@react-three/fiber": "^9.5.0",
-    "clsx": "^2.1.1",
-    "framer-motion": "^12.33.0",
-    "next": "16.1.6",
-    "nodemailer": "^8.0.0",
-    "react": "19.2.3",
-    "react-dom": "19.2.3",
-    "tailwind-merge": "^3.4.0",
-    "three": "^0.182.0"
+    "@splinetool/react-spline": "^4.1.0",
+    "@splinetool/runtime": "^1.12.96",
+    "@supabase/supabase-js": "^2.107.0",
+    "lucide-react": "^1.17.0",
+    "motion": "^12.40.0",
+    "next": "16.2.7",
+    "nodemailer": "^8.0.10",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
