@@ -1,54 +1,68 @@
-import Header from "./Header";
+import { useEffect } from "react";
+import Navbar from "./Navbar";
 import Footer from "./Footer";
-import { motion } from "motion/react";
+import { WhatsAppIcon } from "./icons/ContactIcons";
 
 export default function Layout({ children }) {
+
+  useEffect(() => {
+    const revealEls = document.querySelectorAll(
+      ".section-head, .service-row, .project, .statement h2, .statement-bottom, .process-step, .contact-left, .contact-right, .page-card, .faq-item"
+    );
+
+    revealEls.forEach((el) => el.classList.add("reveal"));
+
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("visible");
+              io.unobserve(e.target);
+            }
+          }),
+        { threshold: 0.12 }
+      );
+      revealEls.forEach((el) => io.observe(el));
+      return () => io.disconnect();
+    } else {
+      revealEls.forEach((el) => el.classList.add("visible"));
+    }
+  }, []);
+
   return (
-    <div className="relative min-h-screen flex flex-col overflow-x-hidden bg-[#0c0c0c] text-white">
-      {/* Global Background Video (Fixed behind everything) */}
-      <div className="fixed inset-0 z-0 pointer-events-none">
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="w-full h-full object-cover pointer-events-none opacity-65"
-          src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260508_064122_c4750c0e-7476-4b44-94a2-a85a65c63bf2.mp4"
-        />
-      </div>
-
-      {/* Root Level Noise Filter SVG */}
-      <svg className="absolute w-0 h-0 pointer-events-none" aria-hidden="true">
-        <defs>
-          <filter id="c3-noise">
-            <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" />
-            <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.35 0" />
-            <feComposite in2="SourceGraphic" operator="in" result="noise" />
-            <feBlend in="SourceGraphic" in2="noise" mode="multiply" />
-          </filter>
-        </defs>
-      </svg>
-
-      {/* Fixed Container Vertical Guide Lines (Hidden on Mobile) */}
-      <div className="hidden md:block pointer-events-none fixed inset-y-0 left-1/2 -translate-x-[calc(50%+36rem)] w-px bg-white/10 z-[5]" />
-      <div className="hidden md:block pointer-events-none fixed inset-y-0 left-1/2 translate-x-[calc(-50%+36rem)] w-px bg-white/10 z-[5]" />
-
-      {/* Navigation Header */}
-      <Header />
-
-      {/* Page Content */}
-      <main className="flex-grow relative z-10 pt-20 md:pt-24 min-h-[calc(100vh-80px)]">
-        <motion.div
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
-        >
-          {children}
-        </motion.div>
-      </main>
-
-      {/* Global Interactive Footer */}
+    <div className="site-wrapper">
+      <Navbar />
+      <main id="top">{children}</main>
       <Footer />
+
+      {/* Floating Quick WhatsApp Link */}
+      <a
+        href="https://wa.me/919837033948?text=Hi%20ByteNLearn,%20I%20want%20to%20discuss%20a%20project"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="WhatsApp"
+        title="WhatsApp (+91 98370 33948)"
+        style={{
+          position: "fixed",
+          bottom: "24px",
+          right: "24px",
+          zIndex: 100,
+          background: "#25D366",
+          color: "#ffffff",
+          borderRadius: "50%",
+          width: "56px",
+          height: "56px",
+          boxShadow: "0 8px 24px rgba(37, 211, 102, 0.45)",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          textDecoration: "none",
+          transition: "transform 0.2s, box-shadow 0.2s",
+        }}
+      >
+        <WhatsAppIcon size={30} color="#ffffff" />
+      </a>
     </div>
   );
 }

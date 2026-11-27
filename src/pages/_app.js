@@ -1,16 +1,22 @@
 import "@/styles/globals.css";
-import Head from "next/head";
-import Layout from "@/components/Layout";
+import { DM_Sans, Space_Grotesk } from "next/font/google";
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-dm-sans",
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-space-grotesk",
+});
 
 export default function App({ Component, pageProps }) {
   return (
-    <>
-      <Head>
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-      </Head>
-      <Layout>
-        <Component {...pageProps} />
-      </Layout>
-    </>
+    <div className={`${dmSans.variable} ${spaceGrotesk.variable}`}>
+      <Component {...pageProps} />
+    </div>
   );
 }

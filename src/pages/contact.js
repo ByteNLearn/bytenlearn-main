@@ -1,293 +1,394 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import Head from "next/head";
-import { 
-  Mail, Phone, MapPin, Sparkles, Check, ChevronRight, Send, Clock, RefreshCw
-} from "lucide-react";
+import Layout from "@/components/Layout";
+import { WhatsAppIcon, PhoneIcon } from "@/components/icons/ContactIcons";
 
-export default function Contact() {
+export default function ContactPage() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     phone: "",
-    service: "Web Development",
-    message: ""
+    projectType: "Website / Landing",
+    budget: "$2,000 - $5,000 (Standard project)",
+    message: "",
   });
 
-  const [formSubmitted, setFormSubmitted] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setIsSubmitting(true);
+    setLoading(true);
 
     try {
-      const response = await fetch("/api/submit-form", {
+      // 1. Send via local Next.js API route
+      let res = await fetch("/api/contact", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Accept": "application/json"
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          formType: "Contact",
           name: formData.name,
           email: formData.email,
           phone: formData.phone,
-          service: formData.service,
-          message: formData.message
-        })
+          project: formData.projectType,
+          budget: formData.budget,
+          message: formData.message,
+        }),
       });
 
-      const result = await response.json();
-      if (result.success) {
-        setFormSubmitted(true);
+      // 2. Direct fallback to FormSubmit client-side if API fails
+      if (!res.ok) {
+        res = await fetch("https://formsubmit.co/ajax/1d68a5a46d226f81dddd923b0685404c", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            Name: formData.name,
+            Email: formData.email,
+            "Phone / WhatsApp": formData.phone,
+            "Project Type": formData.projectType,
+            "Estimated Budget": formData.budget,
+            Message: formData.message,
+            _subject: `New Lead: ${formData.name} (${formData.projectType})`,
+            _template: "table",
+            _captcha: "false",
+          }),
+        });
+      }
+
+      if (res.ok) {
+        setSubmitted(true);
       } else {
-        alert(result.message || "Submission failed. Please try again.");
+        throw new Error("Delivery failed");
       }
     } catch (err) {
-      console.error(err);
-      alert("Network error. Please check your connection and try again.");
+      console.warn("Falling back to email link:", err);
+      const subject = encodeURIComponent(`ByteNLearn Inquiry — ${formData.name}`);
+      const body = encodeURIComponent(
+        `Name: ${formData.name}\nEmail: ${formData.email}\nPhone: ${formData.phone}\nProject: ${formData.projectType}\nBudget: ${formData.budget}\n\nOverview:\n${formData.message}`
+      );
+      window.location.href = `mailto:info@bytenlearn.in?subject=${subject}&body=${body}`;
+      setSubmitted(true);
     } finally {
-      setIsSubmitting(false);
+      setLoading(false);
     }
   };
 
   return (
-    <>
+    <Layout>
       <Head>
-        <title>Contact Us | ByteNLearn IT Solutions</title>
-        <meta name="description" content="Get in touch with ByteNLearn for custom website development, mobile apps, database integrations, Power BI dashboards, and growth marketing." />
+        <title>Contact — ByteNLearn | Start a Project</title>
+        <meta
+          name="description"
+          content="Start a conversation with ByteNLearn. Inquire about custom web development, mobile apps, or software engineering."
+        />
       </Head>
 
-      <section className="relative z-10 max-w-6xl mx-auto px-6 py-12 md:py-20">
-        
-        {/* Header Block */}
-        <div className="flex flex-col items-center text-center max-w-2xl mx-auto mb-16">
-          <div className="flex items-center gap-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-brand-orange" />
-            <span className="text-xs uppercase tracking-widest font-semibold text-white/90">Get In Touch</span>
-          </div>
-          <h1 className="mt-5 text-4xl md:text-6xl font-semibold tracking-tight uppercase leading-none">
-            Start Your <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-teal to-brand-orange">Sprint.</span>
-          </h1>
-          <p className="mt-6 text-white/60 text-sm md:text-base leading-relaxed font-light">
-            Contact our project management team directly. Tell us what you want to build, and we will frame a custom blueprint.
-          </p>
-        </div>
+      <section className="contact-page-hero">
+        <div className="contact-container">
+          {/* Left Column: Direct Inquiries & Promises */}
+          <div className="contact-left-col">
+            <p className="eyebrow">
+              <span className="eyebrow-line"></span>04 / Start a Conversation
+            </p>
+            <h1 className="contact-main-heading">
+              Got something <br />
+              in <span className="highlight">mind?</span>
+            </h1>
 
-        {/* Form & Info Split Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          
-          {/* Left Column: Coordinates */}
-          <div className="lg:col-span-5 flex flex-col gap-6">
-            <div className="liquid-glass rounded-3xl p-6 border border-white/10 flex flex-col gap-8">
-              <div>
-                <span className="text-[9px] uppercase tracking-widest font-bold text-white/40 block mb-1">Company Headquarters</span>
-                <h3 className="text-lg font-bold text-white">ByteNLearn IT Solutions</h3>
+            <p className="contact-lead-text">
+              Tell us a little about your product, timeline, or idea. No aggressive sales pitches,
+              no jargon—just a clear technical feasibility discussion.
+            </p>
+
+            <div className="contact-direct-links">
+              <div className="contact-detail-row">
+                <span className="detail-label">Direct Email</span>
+                <a href="mailto:info@bytenlearn.in" className="detail-value-link">
+                  info@bytenlearn.in ↗
+                </a>
               </div>
 
-              {/* Coordinates List */}
-              <div className="flex flex-col gap-6">
-                
-                <div className="flex items-start gap-4">
-                  <div className="w-9 h-9 rounded-xl bg-brand-teal/10 border border-brand-teal/20 flex items-center justify-center shrink-0 text-brand-teal">
-                    <MapPin className="w-4 h-4" />
+              {/* Direct Phone & WhatsApp: Both Numbers */}
+              <div className="contact-detail-row">
+                <span className="detail-label">Direct Phone & WhatsApp</span>
+                <div style={{ display: "flex", flexDirection: "column", gap: "12px", marginTop: "8px" }}>
+                  {/* Number 1 */}
+                  <div style={{ display: "flex", alignItems: "center", gap: "12px", flexWrap: "wrap" }}>
+                    <a
+                      href="tel:+919837033948"
+                      className="detail-value-link"
+                      style={{ fontSize: "16px", display: "inline-flex", alignItems: "center", gap: "8px" }}
+                    >
+                      <PhoneIcon size={16} color="var(--primary-blue)" /> +91 98370 33948
+                    </a>
+                    <a
+                      href="https://wa.me/919837033948?text=Hi%20ByteNLearn,%20I%20want%20to%20discuss%20a%20project"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="WhatsApp"
+                      aria-label="WhatsApp"
+                      style={{
+                        background: "#25D366",
+                        color: "#fff",
+                        width: "32px",
+                        height: "32px",
+                        borderRadius: "50%",
+                        display: "inline-flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        textDecoration: "none",
+                        boxShadow: "0 3px 8px rgba(37,211,102,0.35)",
+                      }}
+                    >
+                      <WhatsAppIcon size={18} color="#ffffff" />
+                    </a>
                   </div>
-                  <div>
-                    <span className="text-[8px] uppercase tracking-wider text-white/45 font-bold block mb-0.5">Physical Office</span>
-                    <span className="text-xs text-white/80 leading-relaxed font-light">
-                      Moradabad, Uttar Pradesh, <br />
-                      India - 244001
-                    </span>
-                  </div>
-                </div>
 
-                <div className="flex items-start gap-4">
-                  <div className="w-9 h-9 rounded-xl bg-brand-orange/10 border border-brand-orange/20 flex items-center justify-center shrink-0 text-brand-orange">
-                    <Phone className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <span className="text-[8px] uppercase tracking-wider text-white/45 font-bold block mb-0.5">Phone Channels</span>
-                    <div className="flex flex-col gap-0.5">
-                      <a href="tel:+919837033948" className="text-xs text-white/80 hover:text-brand-orange transition-colors font-medium">
-                        +91 98370 33948
-                      </a>
-                      <a href="tel:+918077897867" className="text-xs text-white/80 hover:text-brand-orange transition-colors font-medium">
-                        +91 80778 97867
-                      </a>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <div className="w-9 h-9 rounded-xl bg-brand-teal/10 border border-brand-teal/20 flex items-center justify-center shrink-0 text-brand-teal">
-                    <Mail className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <span className="text-[8px] uppercase tracking-wider text-white/45 font-bold block mb-0.5">Email Support</span>
-                    <a href="mailto:bytenlearn@gmail.com" className="text-xs text-white/80 hover:text-brand-teal transition-colors font-medium">
-                      bytenlearn@gmail.com
+                  {/* Number 2 */}
+                  <div style={{ display: "flex", alignItems: "center", gap: "12px", flexWrap: "wrap" }}>
+                    <a
+                      href="tel:+918077897867"
+                      className="detail-value-link"
+                      style={{ fontSize: "16px", display: "inline-flex", alignItems: "center", gap: "8px" }}
+                    >
+                      <PhoneIcon size={16} color="var(--primary-blue)" /> +91 80778 97867
+                    </a>
+                    <a
+                      href="https://wa.me/918077897867?text=Hi%20ByteNLearn,%20I%20want%20to%20discuss%20a%20project"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="WhatsApp"
+                      aria-label="WhatsApp"
+                      style={{
+                        background: "#25D366",
+                        color: "#fff",
+                        width: "32px",
+                        height: "32px",
+                        borderRadius: "50%",
+                        display: "inline-flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        textDecoration: "none",
+                        boxShadow: "0 3px 8px rgba(37,211,102,0.35)",
+                      }}
+                    >
+                      <WhatsAppIcon size={18} color="#ffffff" />
                     </a>
                   </div>
                 </div>
-
-                <div className="flex items-start gap-4">
-                  <div className="w-9 h-9 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center shrink-0 text-purple-400">
-                    <Clock className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <span className="text-[8px] uppercase tracking-wider text-white/45 font-bold block mb-0.5">Active Sprint Hours</span>
-                    <span className="text-xs text-white/80 font-light">
-                      Mon - Sat: 9:00 AM - 7:00 PM IST
-                    </span>
-                  </div>
-                </div>
-
               </div>
 
-              {/* Tag note */}
-              <div className="border-t border-white/5 pt-5 mt-2 text-[10px] text-white/40 leading-relaxed font-light">
-                * Blueprints and project proposals are structured and emailed within 24 hours of form validation.
+              <div className="contact-detail-row">
+                <span className="detail-label">Response Guarantee</span>
+                <span className="detail-value-text">Within 24 hours with feasibility review</span>
               </div>
 
+              <div className="contact-detail-row">
+                <span className="detail-label">Location</span>
+                <span className="detail-value-text">India · Collaborating Worldwide</span>
+              </div>
+
+              <div className="contact-detail-row">
+                <span className="detail-label">NDA & Confidentiality</span>
+                <span className="detail-value-text">Mutual NDA executed on request before kick-off</span>
+              </div>
             </div>
           </div>
 
-          {/* Right Column: Dynamic Form Box */}
-          <div className="lg:col-span-7">
-            <div className="liquid-glass rounded-3xl p-6 md:p-8 border border-white/10 min-h-[440px] flex flex-col justify-center">
-              
-              {!formSubmitted ? (
-                <form onSubmit={handleSubmit} className="flex flex-col gap-5">
-                  <div className="flex flex-col sm:flex-row gap-5">
-                    <div className="flex-1">
-                      <label className="block text-[9px] uppercase tracking-widest text-white/50 mb-1.5 font-bold">Your Name</label>
-                      <input 
-                        type="text" 
-                        required
-                        placeholder="e.g. Aditya Sharma"
-                        value={formData.name}
-                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full bg-white/5 border border-white/10 rounded-lg px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-brand-teal transition-colors"
-                      />
-                    </div>
-                    <div className="flex-1">
-                      <label className="block text-[9px] uppercase tracking-widest text-white/50 mb-1.5 font-bold">Your Email</label>
-                      <input 
-                        type="email" 
-                        required
-                        placeholder="e.g. aditya@zenith.com"
-                        value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full bg-white/5 border border-white/10 rounded-lg px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-brand-teal transition-colors"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="flex flex-col sm:flex-row gap-5">
-                    <div className="flex-1">
-                      <label className="block text-[9px] uppercase tracking-widest text-white/50 mb-1.5 font-bold">Phone Number</label>
-                      <input 
-                        type="tel" 
-                        required
-                        placeholder="e.g. +91 98765 43210"
-                        value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        className="w-full bg-white/5 border border-white/10 rounded-lg px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-brand-teal transition-colors"
-                      />
-                    </div>
-                    <div className="flex-1">
-                      <label className="block text-[9px] uppercase tracking-widest text-white/50 mb-1.5 font-bold">Selected Capability</label>
-                      <select 
-                        value={formData.service}
-                        onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                        className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2.5 text-xs text-white focus:outline-none focus:border-brand-teal transition-colors [&>option]:bg-[#0e1014]"
+          {/* Right Column: Project Planner Form */}
+          <div className="contact-form-card page-card">
+            {submitted ? (
+              <div className="form-success-box" style={{ textAlign: "center", padding: "40px 24px" }}>
+                <div
+                  style={{
+                    width: "56px",
+                    height: "56px",
+                    borderRadius: "50%",
+                    background: "rgba(30, 213, 153, 0.15)",
+                    color: "var(--accent-mint)",
+                    fontSize: "28px",
+                    fontWeight: 700,
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    marginBottom: "16px",
+                  }}
+                >
+                  ✓
+                </div>
+                <h3 style={{ fontFamily: "var(--display)", fontSize: "26px", marginBottom: "10px", color: "var(--ink)" }}>
+                  Inquiry Received!
+                </h3>
+                <p style={{ color: "var(--muted)", fontSize: "15px", lineHeight: "1.6", maxWidth: "440px", margin: "0 auto 24px" }}>
+                  Thank you, <strong>{formData.name}</strong>. Your project inquiry has been sent to{" "}
+                  <strong>info@bytenlearn.in</strong>. Our team will review your requirements and reach out within 24 hours.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSubmitted(false);
+                    setFormData({
+                      name: "",
+                      email: "",
+                      phone: "",
+                      projectType: "Website / Landing",
+                      budget: "$2,000 - $5,000 (Standard project)",
+                      message: "",
+                    });
+                  }}
+                  className="button dark"
+                >
+                  Send another message
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="contact-custom-form">
+                {/* Project Category Selection */}
+                <div className="form-group">
+                  <label>What are you looking to build?</label>
+                  <div className="pill-choice-grid">
+                    {[
+                      "Website / Landing",
+                      "Web Application (SaaS)",
+                      "Mobile App (iOS/Android)",
+                      "AI & Automation",
+                      "Full-Stack Solution",
+                      "Consulting & Audit",
+                    ].map((type) => (
+                      <button
+                        type="button"
+                        key={type}
+                        onClick={() => setFormData({ ...formData, projectType: type })}
+                        className={`pill-choice-btn ${formData.projectType === type ? "selected" : ""}`}
                       >
-                        <option value="Web Development">Web Development (Next.js)</option>
-                        <option value="App Development">App Development (React Native)</option>
-                        <option value="Data Science & AI">Data Science & AI Integration</option>
-                        <option value="Power BI & Analytics">Power BI & Analytics Reports</option>
-                        <option value="SEO & Growth">SEO & Growth Marketing</option>
-                      </select>
-                    </div>
+                        {type}
+                      </button>
+                    ))}
                   </div>
+                </div>
 
-
-
-                  <div>
-                    <label className="block text-[9px] uppercase tracking-widest text-white/50 mb-1.5 font-bold">Project Details</label>
-                    <textarea 
-                      rows="4"
-                      placeholder="Outline your requirements, specialized technologies desired, or database parameters..."
-                      value={formData.message}
-                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      className="w-full bg-white/5 border border-white/10 rounded-lg px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-brand-teal transition-colors resize-none leading-relaxed"
+                {/* Name & Email */}
+                <div className="form-row-two">
+                  <div className="form-group">
+                    <label>Your Name *</label>
+                    <input
+                      required
+                      placeholder="Jane Doe"
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     />
                   </div>
-
-                  <button 
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="w-full flex items-center justify-center gap-2 rounded-full bg-white hover:bg-white/90 text-black font-bold text-xs py-3.5 transition-all cursor-pointer disabled:opacity-50"
-                  >
-                    {isSubmitting ? (
-                      <>
-                        <RefreshCw className="w-4 h-4 animate-spin text-black" />
-                        <span>Reserving Staging Nodes...</span>
-                      </>
-                    ) : (
-                      <>
-                        <Send className="w-3.5 h-3.5 text-black" />
-                        <span>Activate Project Blueprint</span>
-                      </>
-                    )}
-                  </button>
-                </form>
-              ) : (
-                /* Interactive success state animation card */
-                <div className="flex flex-col items-center text-center p-4 md:p-8 animate-fade-in gap-5">
-                  <div className="w-12 h-12 rounded-full bg-brand-teal/10 border border-brand-teal/20 flex items-center justify-center text-brand-teal mb-2">
-                    <Sparkles className="w-6 h-6 animate-pulse" />
+                  <div className="form-group">
+                    <label>Work Email *</label>
+                    <input
+                      required
+                      type="email"
+                      placeholder="jane@company.com"
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    />
                   </div>
-                  
-                  <h3 className="font-heading text-lg font-bold text-white uppercase tracking-wide">
-                    Staging Node Reserved!
-                  </h3>
-                  
-                  <p className="text-xs text-slate-300 leading-relaxed font-light max-w-sm">
-                    Thank you <span className="font-bold text-white">{formData.name}</span>. ByteNLearn AI has successfully scheduled a sandbox container for your <span className="font-semibold text-brand-teal">{formData.service}</span> request.
-                  </p>
-
-                  <div className="bg-black/55 border border-white/5 rounded-xl p-4 w-full text-left font-mono text-[10px] leading-relaxed text-slate-300 flex flex-col gap-2.5">
-                    <div className="flex justify-between border-b border-white/[0.02] pb-1.5">
-                      <span className="text-white/40">NODE_STATUS:</span>
-                      <span className="text-emerald-500 font-bold uppercase">PENDING_REVIEW</span>
-                    </div>
-                    <div className="flex justify-between border-b border-white/[0.02] pb-1.5">
-                      <span className="text-white/40">SCHEDULER:</span>
-                      <span className="text-brand-orange">Keshav Saini (CEO)</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-white/40">EST_CONTACT:</span>
-                      <span className="text-white">&lt; 24 Hours via {formData.email}</span>
-                    </div>
-                  </div>
-
-                  <button 
-                    onClick={() => setFormSubmitted(false)}
-                    className="mt-4 text-[10px] uppercase font-bold tracking-widest text-brand-teal hover:text-white transition-colors cursor-pointer"
-                  >
-                    Submit Another Request
-                  </button>
                 </div>
-              )}
 
-            </div>
+                {/* Mobile / WhatsApp Number Field */}
+                <div className="form-group">
+                  <label>Mobile / WhatsApp Number *</label>
+                  <input
+                    required
+                    type="tel"
+                    placeholder="+91 98370 33948 / +91 80778 97867"
+                    value={formData.phone}
+                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                  />
+                </div>
+
+                {/* Timeline / Budget */}
+                <div className="form-group">
+                  <label>Approximate Budget / Timeline</label>
+                  <select
+                    value={formData.budget}
+                    onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
+                  >
+                    <option>&lt; $2,000 (Small sprint or MVP)</option>
+                    <option>$2,000 - $5,000 (Standard project)</option>
+                    <option>$5,000 - $15,000 (Full-scale Web/Mobile platform)</option>
+                    <option>$15,000+ (Enterprise / Multi-tenant system)</option>
+                  </select>
+                </div>
+
+                {/* Project Details */}
+                <div className="form-group">
+                  <label>Tell us about your project</label>
+                  <textarea
+                    rows={4}
+                    placeholder="Briefly describe what you're building, key features, and target launch timeline..."
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  className="button dark"
+                  disabled={loading}
+                  style={{ width: "100%", justifyContent: "center", opacity: loading ? 0.7 : 1, cursor: loading ? "wait" : "pointer" }}
+                >
+                  {loading ? "Submitting inquiry..." : "Send inquiry"} <span>↗</span>
+                </button>
+                <p className="form-hint" style={{ textAlign: "center", marginTop: "10px" }}>
+                  Direct delivery to <strong>info@bytenlearn.in</strong>. Free & 100% confidential.
+                </p>
+              </form>
+            )}
           </div>
+        </div>
+      </section>
 
+      {/* Frequently Asked Questions */}
+      <section className="section" style={{ borderTop: "1px solid var(--line)" }}>
+        <div className="section-head">
+          <div>
+            <p className="eyebrow">Common Questions</p>
+            <h2>Frequently asked questions.</h2>
+          </div>
         </div>
 
+        <div className="faq-grid">
+          <div className="faq-item page-card">
+            <h4>How do you structure project billing?</h4>
+            <p>
+              We operate on either milestone-based fixed scope (ideal for well-defined MVPs) or flexible
+              bi-weekly dedicated engineering sprints (best for evolving products).
+            </p>
+          </div>
+
+          <div className="faq-item page-card">
+            <h4>Who owns the code and intellectual property?</h4>
+            <p>
+              You do, 100%. Upon milestone completion, all source code, Git repositories, deployment
+              credentials, and design assets are fully transferred to your ownership.
+            </p>
+          </div>
+
+          <div className="faq-item page-card">
+            <h4>How fast can we kick off?</h4>
+            <p>
+              After an initial feasibility call and architecture alignment, we typically kick off Sprint 1
+              within 5 to 7 business days.
+            </p>
+          </div>
+
+          <div className="faq-item page-card">
+            <h4>Do you provide ongoing maintenance post-launch?</h4>
+            <p>
+              Yes. Every project includes a 30-day post-launch warranty, with optional ongoing retainer
+              packages for updates, monitoring, and feature iteration.
+            </p>
+          </div>
+        </div>
       </section>
-    </>
+    </Layout>
   );
 }
