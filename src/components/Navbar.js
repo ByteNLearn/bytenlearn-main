@@ -42,6 +42,13 @@ export default function Navbar() {
               Services
             </Link>
             <Link
+              href="/products"
+              className={isActive("/products") ? "nav-link-active" : ""}
+              onClick={() => setMenuOpen(false)}
+            >
+              Products
+            </Link>
+            <Link
               href="/work"
               className={isActive("/work") ? "nav-link-active" : ""}
               onClick={() => setMenuOpen(false)}

@@ -34,6 +34,7 @@ export default function Footer() {
           <div className="footer-col">
             <span className="footer-col-title">Navigation</span>
             <Link href="/services">Services</Link>
+            <Link href="/products">Products</Link>
             <Link href="/work">Selected Work</Link>
             <Link href="/about">About Studio</Link>
             <Link href="/contact">Start a Project</Link>

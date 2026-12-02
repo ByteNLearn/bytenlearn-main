@@ -1,11 +1,33 @@
+import { Fragment } from "react";
+
+const TECHNOLOGIES = [
+  "NEXT.JS",
+  "REACT.JS",
+  "REACT NATIVE",
+  "TYPESCRIPT",
+  "NODE.JS",
+  "PYTHON",
+  "FLUTTER",
+  "TAILWIND CSS",
+  "POSTGRESQL",
+  "MONGODB",
+  "DOCKER",
+  "AWS",
+];
+
+const TRACK_ITEMS = [...TECHNOLOGIES, ...TECHNOLOGIES];
+
 export default function Marquee() {
   return (
     <div className="marquee-wrapper">
-      <section className="marquee">
+      <section className="marquee" aria-label="Technologies we work with">
         <div className="marquee-track">
-          DESIGN WITH INTENT <span>✳</span> BUILD WITH PURPOSE <span>✳</span> MAKE IT MATTER{" "}
-          <span>✳</span> DESIGN WITH INTENT <span>✳</span> BUILD WITH PURPOSE <span>✳</span> MAKE IT
-          MATTER <span>✳</span> DESIGN WITH INTENT <span>✳</span> BUILD WITH PURPOSE <span>✳</span>
+          {TRACK_ITEMS.map((tech, index) => (
+            <Fragment key={`${tech}-${index}`}>
+              {tech}
+              <span aria-hidden={index >= TECHNOLOGIES.length || undefined}>✳</span>
+            </Fragment>
+          ))}
         </div>
       </section>
     </div>

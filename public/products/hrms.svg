@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" fill="none">
+  <defs>
+    <linearGradient id="bgHr" x1="0" y1="0" x2="800" y2="460" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#eaf1fb"/>
+      <stop offset="100%" stop-color="#f2f9f7"/>
+    </linearGradient>
+    <filter id="shHr" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#07141C" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+  <rect width="800" height="460" fill="url(#bgHr)"/>
+  <circle cx="690" cy="85" r="105" fill="#1ED599" opacity="0.12"/>
+
+  <!-- Main HRMS Dashboard -->
+  <g filter="url(#shHr)">
+    <rect x="64" y="48" width="520" height="364" rx="14" fill="#FFFFFF" stroke="#DCE5F1"/>
+    <text x="90" y="84" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#07141C">Team Attendance &amp; Payroll</text>
+    <rect x="444" y="66" width="116" height="26" rx="13" fill="#0060FA"/>
+    <text x="462" y="83" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">Run Payroll →</text>
+
+    <!-- Payroll Ring Card -->
+    <rect x="90" y="108" width="222" height="148" rx="10" fill="#F8FAFD" stroke="#E2E8F0"/>
+    <circle cx="156" cy="182" r="42" stroke="#E2E8F0" stroke-width="12"/>
+    <circle cx="156" cy="182" r="42" stroke="#0060FA" stroke-width="12" stroke-dasharray="195 264" stroke-linecap="round" transform="rotate(-90 156 182)"/>
+    <circle cx="156" cy="182" r="42" stroke="#1ED599" stroke-width="12" stroke-dasharray="60 264" stroke-dashoffset="-198" stroke-linecap="round" transform="rotate(-90 156 182)"/>
+    <text x="134" y="186" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#07141C">98.4%</text>
+    <text x="218" y="166" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#07141C">On-Time</text>
+    <text x="218" y="184" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#566B7C">PF &amp; TDS Auto</text>
+    <text x="218" y="202" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#059669">124 Payslips</text>
+
+    <!-- Shift / Attendance Grid -->
+    <rect x="328" y="108" width="232" height="148" rx="10" fill="#F8FAFD" stroke="#E2E8F0"/>
+    <text x="346" y="132" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#07141C">Monthly Attendance Grid</text>
+    <!-- Grid dots -->
+    <g transform="translate(346,148)">
+      <rect x="0" y="0" width="22" height="22" rx="5" fill="#1ED599"/><rect x="28" y="0" width="22" height="22" rx="5" fill="#1ED599"/><rect x="56" y="0" width="22" height="22" rx="5" fill="#1ED599"/><rect x="84" y="0" width="22" height="22" rx="5" fill="#009FF7"/><rect x="112" y="0" width="22" height="22" rx="5" fill="#1ED599"/><rect x="140" y="0" width="22" height="22" rx="5" fill="#1ED599"/><rect x="168" y="0" width="22" height="22" rx="5" fill="#E2E8F0"/>
+      <rect x="0" y="28" width="22" height="22" rx="5" fill="#1ED599"/><rect x="28" y="28" width="22" height="22" rx="5" fill="#1ED599"/><rect x="56" y="28" width="22" height="22" rx="5" fill="#0060FA"/><rect x="84" y="28" width="22" height="22" rx="5" fill="#1ED599"/><rect x="112" y="28" width="22" height="22" rx="5" fill="#1ED599"/><rect x="140" y="28" width="22" height="22" rx="5" fill="#1ED599"/><rect x="168" y="28" width="22" height="22" rx="5" fill="#E2E8F0"/>
+      <rect x="0" y="56" width="22" height="22" rx="5" fill="#1ED599"/><rect x="28" y="56" width="22" height="22" rx="5" fill="#1ED599"/><rect x="56" y="56" width="22" height="22" rx="5" fill="#1ED599"/><rect x="84" y="56" width="22" height="22" rx="5" fill="#1ED599"/><rect x="112" y="56" width="22" height="22" rx="5" fill="#009FF7"/><rect x="140" y="56" width="22" height="22" rx="5" fill="#1ED599"/><rect x="168" y="56" width="22" height="22" rx="5" fill="#E2E8F0"/>
+    </g>
+
+    <!-- Employee Rows -->
+    <rect x="90" y="274" width="470" height="52" rx="10" fill="#F8FAFD" stroke="#E2E8F0"/>
+    <circle cx="118" cy="300" r="14" fill="#0060FA" opacity="0.16"/>
+    <rect x="144" y="290" width="110" height="8" rx="4" fill="#07141C"/>
+    <rect x="144" y="304" width="76" height="6" rx="3" fill="#94A3B8"/>
+    <rect x="456" y="289" width="88" height="22" rx="11" fill="#1ED599" opacity="0.22"/>
+    <text x="474" y="304" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#059669">Checked In</text>
+
+    <rect x="90" y="338" width="470" height="52" rx="10" fill="#F8FAFD" stroke="#E2E8F0"/>
+    <circle cx="118" cy="364" r="14" fill="#1ED599" opacity="0.24"/>
+    <rect x="144" y="354" width="96" height="8" rx="4" fill="#07141C"/>
+    <rect x="144" y="368" width="84" height="6" rx="3" fill="#94A3B8"/>
+    <rect x="456" y="353" width="88" height="22" rx="11" fill="#0060FA" opacity="0.12"/>
+    <text x="471" y="368" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#0060FA">Payslip Sent</text>
+  </g>
+
+  <!-- Mobile Geo Check-In Mockup -->
+  <g filter="url(#shHr)">
+    <rect x="556" y="88" width="180" height="324" rx="26" fill="#07141C" stroke="#1E293B" stroke-width="4"/>
+    <rect x="616" y="100" width="60" height="6" rx="3" fill="#334155"/>
+    <rect x="572" y="124" width="148" height="88" rx="12" fill="#0F172A"/>
+    <circle cx="646" cy="158" r="18" fill="#1ED599" opacity="0.2"/>
+    <circle cx="646" cy="158" r="8" fill="#1ED599"/>
+    <text x="602" y="196" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">Geo-Fence Verified</text>
+
+    <rect x="572" y="228" width="148" height="54" rx="10" fill="#1E293B"/>
+    <text x="586" y="249" font-family="system-ui, sans-serif" font-size="9.5" fill="#94A3B8">Today Shift</text>
+    <text x="586" y="269" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#1ED599">09:30 AM · In</text>
+
+    <rect x="572" y="298" width="148" height="38" rx="10" fill="#0060FA"/>
+    <text x="604" y="321" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">View Payslip</text>
+    <rect x="572" y="350" width="148" height="38" rx="10" fill="#1E293B"/>
+    <text x="603" y="373" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#CBD5E1">Apply Leave</text>
+  </g>
+</svg>
